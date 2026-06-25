@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TBSI HR Department Playbook</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.x/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--tb-red:#E8313A;--tb-dark:#1A1A2E;--tb-gold:#C9A84C;--tb-warm:#F9F5F0;--tb-red-light:#fdeaea;--tb-gold-light:#faf4e4;--tb-muted:#5a5a7a;--tb-border:rgba(26,26,46,0.1)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;line-height:1.6;background:var(--tb-warm)}
+#app{display:flex;min-height:100vh}
+#sidebar{width:230px;flex-shrink:0;background:var(--tb-dark);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;overflow-y:auto}
+.sb-logo{padding:1.1rem 1.25rem 1rem;border-bottom:0.5px solid rgba(255,255,255,0.08)}
+.sb-logo img{width:80px;display:block}
+.sb-label{font-size:9.5px;font-weight:500;color:rgba(255,255,255,0.3);padding:.9rem 1.25rem .2rem;letter-spacing:.08em;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:8px;padding:.42rem 1.25rem;font-size:12.5px;color:rgba(255,255,255,0.5);cursor:pointer;transition:background .1s,color .1s;border-right:2px solid transparent}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.88)}
+.nav-item.active{background:rgba(232,49,58,0.18);color:#fff;font-weight:500;border-right-color:var(--tb-red)}
+.nav-item i{font-size:13px;flex-shrink:0}
+#main{flex:1;margin-left:230px;padding:2rem 2.5rem;min-width:0}
+.page{display:none}.page.active{display:block}
+.pg-title{font-size:20px;font-weight:600;color:var(--tb-dark);margin-bottom:.2rem}
+.pg-sub{font-size:12.5px;color:var(--tb-muted);margin-bottom:1.5rem}
+.sh{font-size:10px;font-weight:600;color:var(--tb-muted);text-transform:uppercase;letter-spacing:.07em;margin:1.5rem 0 .6rem;padding-bottom:.35rem;border-bottom:1px solid var(--tb-border)}
+.stage-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem}
+.stage-pill{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid transparent;transition:all .15s}
+.s1{background:#EDE9FE;color:#5b21b6;border-color:#c4b5fd}.s1:hover,.s1.active{background:#5b21b6;color:#fff}
+.s2{background:#D1FAE5;color:#065f46;border-color:#6ee7b7}.s2:hover,.s2.active{background:#065f46;color:#fff}
+.s3{background:#DBEAFE;color:#1e40af;border-color:#93c5fd}.s3:hover,.s3.active{background:#1e40af;color:#fff}
+.s4{background:#D1FAE5;color:#14532d;border-color:#86efac}.s4:hover,.s4.active{background:#14532d;color:#fff}
+.s5{background:#FEF3C7;color:#92400e;border-color:#fcd34d}.s5:hover,.s5.active{background:#92400e;color:#fff}
+.stage-content{display:none}.stage-content.active{display:block}
+.sop-section{background:#fff;border:0.5px solid var(--tb-border);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:10px}
+.sop-head{font-size:12.5px;font-weight:600;color:var(--tb-dark);margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.sop-head i{font-size:14px;color:var(--tb-red)}
+.sop-sub{font-size:11.5px;color:var(--tb-muted);margin-bottom:10px}
+.step{display:flex;gap:11px;margin-bottom:8px;align-items:flex-start}
+.snum{width:22px;height:22px;border-radius:50%;background:var(--tb-red-light);color:var(--tb-red);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.stitle{font-size:12.5px;font-weight:600;color:var(--tb-dark);line-height:1.4}
+.sdesc{font-size:11.5px;color:var(--tb-muted);margin-top:1px;line-height:1.5}
+.owner-row{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.owner-label{font-size:10px;color:var(--tb-muted);text-transform:uppercase;letter-spacing:.05em}
+.badge{display:inline-block;font-size:10.5px;font-weight:500;padding:2px 8px;border-radius:3px;white-space:nowrap}
+.br{background:var(--tb-red-light);color:var(--tb-red)}
+.bb{background:#E6F1FB;color:#185FA5}
+.bg{background:#E1F5EE;color:#0F6E56}
+.ba{background:var(--tb-gold-light);color:#7a5e1a}
+.bd{background:rgba(26,26,46,0.08);color:var(--tb-dark)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:9px;margin-bottom:1.1rem}
+.card{background:#fff;border:0.5px solid var(--tb-border);border-radius:10px;padding:.9rem 1rem}
+.card i{font-size:17px;color:var(--tb-red);display:block;margin-bottom:5px}
+.card-t{font-size:12.5px;font-weight:600;color:var(--tb-dark);margin-bottom:2px}
+.card-d{font-size:11px;color:var(--tb-muted);line-height:1.4}
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px;margin-bottom:1rem}
+.sys-card{background:#fff;border:0.5px solid var(--tb-border);border-radius:10px;padding:.9rem 1rem}
+.sys-name{font-size:12.5px;font-weight:600;color:var(--tb-dark);margin-bottom:6px}
+.sys-links{display:flex;flex-direction:column;gap:4px}
+.sys-link{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--tb-red);text-decoration:none;padding:3px 8px;border-radius:4px;border:0.5px solid rgba(232,49,58,0.2);background:var(--tb-red-light)}
+.sys-link:hover{background:rgba(232,49,58,0.15)}
+.sys-link.gs{color:#0F6E56;border-color:rgba(15,110,86,0.2);background:#E1F5EE}
+.tw{overflow-x:auto}
+table.pb{width:100%;border-collapse:collapse;font-size:11.5px}
+table.pb th{font-weight:600;color:var(--tb-muted);text-align:left;padding:6px 9px;border-bottom:1px solid var(--tb-border);background:rgba(26,26,46,0.03);white-space:nowrap}
+table.pb td{padding:6px 9px;border-bottom:0.5px solid var(--tb-border);color:var(--tb-dark);vertical-align:top}
+table.pb tr:last-child td{border-bottom:none}
+.kpi-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.kpi-tag{font-size:10.5px;background:var(--tb-warm);border:0.5px solid var(--tb-border);border-radius:3px;padding:1px 7px;color:var(--tb-muted)}
+.jobline{font-size:12px;color:var(--tb-muted);background:#fff;border-left:3px solid var(--tb-red);padding:.55rem .85rem;border-radius:0 6px 6px 0;margin-bottom:1.1rem}
+.one-num{background:#fff;border:0.5px solid rgba(232,49,58,.2);border-radius:7px;padding:.65rem .9rem;font-size:12.5px;color:var(--tb-dark);border-left:3px solid var(--tb-red);margin-top:.75rem}
+.priority-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.pbox{background:#fff;border:0.5px solid var(--tb-border);border-radius:10px;padding:.9rem}
+.pbox-head{font-size:10px;font-weight:600;color:var(--tb-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.pbox ul{list-style:none;padding:0}
+.pbox li{font-size:11px;color:var(--tb-muted);padding:2.5px 0;border-bottom:0.5px solid var(--tb-border);display:flex;gap:5px;align-items:flex-start}
+.pbox li:last-child{border-bottom:none}
+.pbox li::before{content:"→";color:var(--tb-red);flex-shrink:0;font-size:10px;margin-top:2px}
+.fence-list{list-style:none;padding:0}
+.fence-list li{font-size:11.5px;color:var(--tb-muted);padding:4px 0;border-bottom:0.5px solid var(--tb-border);padding-left:14px;position:relative}
+.fence-list li:last-child{border-bottom:none}
+.fence-list li::before{content:"✕";font-size:9px;color:var(--tb-red);position:absolute;left:0;top:6px}
+a{color:var(--tb-red);text-decoration:none}
+a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="sidebar">
+  <div class="sb-logo"><img src="https://i.imgur.com/placeholder.png" alt="Top Bliss Solutions" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=\'color:#fff;font-size:14px;font-weight:600\'>topbliss</span>'"></div>
+  <div class="sb-label">Overview</div>
+  <div class="nav-item active" onclick="nav(this,'home')"><i class="ti ti-home"></i> Home</div>
+  <div class="nav-item" onclick="nav(this,'systems')"><i class="ti ti-apps"></i> HR Systems</div>
+  <div class="sb-label">Roles & KRAs</div>
+  <div class="nav-item" onclick="nav(this,'officer')"><i class="ti ti-star"></i> HR Officer</div>
+  <div class="nav-item" onclick="nav(this,'generalist')"><i class="ti ti-users"></i> HR Generalist</div>
+  <div class="nav-item" onclick="nav(this,'admin')"><i class="ti ti-file-text"></i> HR Admin Assistant</div>
+  <div class="sb-label">Employee Journey SOPs</div>
+  <div class="nav-item" onclick="nav(this,'sop')"><i class="ti ti-map"></i> All 5 stages</div>
+  <div class="sb-label">Reference</div>
+  <div class="nav-item" onclick="nav(this,'escalation')"><i class="ti ti-alert-triangle"></i> Escalation guide</div>
+  <div class="nav-item" onclick="nav(this,'docs')"><i class="ti ti-folder"></i> Document templates</div>
+  <div class="nav-item" onclick="nav(this,'priorities')"><i class="ti ti-list-check"></i> Q2 priorities</div>
+</div>
+
+<div id="main">
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <p class="pg-title">HR Department Playbook</p>
+  <p class="pg-sub">Top Bliss Solutions Inc. &nbsp;·&nbsp; Q2 2026 &nbsp;·&nbsp; Prepared by Lyka Chavez, HR Officer</p>
+  <div class="card-grid">
+    <div class="card"><i class="ti ti-map"></i><div class="card-t">5-stage journey</div><div class="card-d">Attract → Onboard → Active → Grow → Issues</div></div>
+    <div class="card"><i class="ti ti-users"></i><div class="card-t">3 HR roles</div><div class="card-d">Officer, Generalist, Admin — full KRA/KPI</div></div>
+    <div class="card"><i class="ti ti-apps"></i><div class="card-t">HR Systems</div><div class="card-d">All tools, generators, and trackers linked</div></div>
+    <div class="card"><i class="ti ti-shield"></i><div class="card-t">Due process</div><div class="card-d">IR → NTE → Hearing → NOR, fenced correctly</div></div>
+  </div>
+  <p class="sh">Playbook rules</p>
+  <div class="step"><div class="snum">1</div><div><div class="stitle">The Employee Journey Map is the source of truth</div><div class="sdesc">All SOPs follow the 5-stage journey. When in doubt about what HR should do, check the relevant stage.</div></div></div>
+  <div class="step"><div class="snum">2</div><div><div class="stitle">Use the tools — don't work manually if a system exists</div><div class="sdesc">Every generator, dashboard, and tracker is linked in HR Systems. Check there first.</div></div></div>
+  <div class="step"><div class="snum">3</div><div><div class="stitle">Know your fence</div><div class="sdesc">You're measured on what you control. Candidate behavior, manager decisions, and government portal downtime are not your KPIs.</div></div></div>
+  <div class="step"><div class="snum">4</div><div><div class="stitle">Escalate on time, in writing</div><div class="sdesc">A documented escalation is never a failure. A silent miss is. High-stakes decisions never go out without Lyka's sign-off.</div></div></div>
+  <div class="step"><div class="snum">5</div><div><div class="stitle">Build systems, not dependencies</div><div class="sdesc">Every process you own should run while you're in a meeting. If only you can run it, it's not a system yet.</div></div></div>
+</div>
+
+<!-- HR SYSTEMS -->
+<div id="page-systems" class="page">
+  <p class="pg-title">HR Systems</p>
+  <p class="pg-sub">All active TBSI HR tools. Use these — don't create manual workarounds.</p>
+  <p class="sh">Dashboards & profiles</p>
+  <div class="sys-grid">
+    <div class="sys-card"><div style="font-size:16px;color:var(--tb-red);margin-bottom:5px"><i class="ti ti-layout-dashboard"></i></div><div class="sys-name">HR Dashboard</div><div class="sys-links"><a class="sys-link" href="https://hrdashboardv3.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Dashboard</a><a class="sys-link gs" href="https://docs.google.com/spreadsheets/d/1JLrQsKAdv6x1TNU8kSoZ_92sN02-aiW6jV6i92SLzpM/edit?gid=2092199006#gid=2092199006" target="_blank"><i class="ti ti-table"></i> Edit Sheet</a></div></div>
+    <div class="sys-card"><div style="font-size:16px;color:var(--tb-red);margin-bottom:5px"><i class="ti ti-star"></i></div><div class="sys-name">A Player Dashboard</div><div class="sys-links"><a class="sys-link" href="https://aplayerdashboard.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Dashboard</a></div></div>
+    <div class="sys-card"><div style="font-size:16px;color:var(--tb-red);margin-bottom:5px"><i class="ti ti-id"></i></div><div class="sys-name">Employee Profile (PDS)</div><div class="sys-links"><a class="sys-link" href="https://topbliss-pds.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Profile System</a></div></div>
+  </div>
+  <p class="sh">Document generators</p>
+  <div class="sys-grid">
+    <div class="sys-card"><div class="sys-name">Job Offer Generator</div><div class="sys-links"><a class="sys-link" href="https://joboffergenerator.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Generator</a></div></div>
+    <div class="sys-card"><div class="sys-name">Contract Generator</div><div class="sys-links"><a class="sys-link" href="https://topbliss-contract-v2.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Generator</a></div></div>
+    <div class="sys-card"><div class="sys-name">NDA Generator</div><div class="sys-links"><a class="sys-link" href="https://ndageneratortopbliss.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Generator</a></div></div>
+    <div class="sys-card"><div class="sys-name">Training Bond</div><div class="sys-links"><a class="sys-link" href="https://trainingbondv2.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Generator</a></div></div>
+    <div class="sys-card"><div class="sys-name">Disciplinary Form Creator</div><div class="sys-links"><a class="sys-link" href="https://disciplinary-dashboard-topbliss.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Creator</a><a class="sys-link gs" href="https://docs.google.com/spreadsheets/d/1TUBlOhxBBhYZKahALC2XW0oRb1n3DT5VxX6aKWuhNFo/edit?gid=461121093#gid=461121093" target="_blank"><i class="ti ti-table"></i> Edit Records</a></div></div>
+    <div class="sys-card"><div class="sys-name">Unified Generated Forms</div><div class="sys-links"><a class="sys-link gs" href="https://docs.google.com/spreadsheets/d/1lQknIe7Wi76CjqkQf8SIAYieI6Gd_TqWJuFRWN5bXk8/edit?gid=572740347#gid=572740347" target="_blank"><i class="ti ti-table"></i> Open Sheet</a></div></div>
+  </div>
+  <p class="sh">Trackers & records</p>
+  <div class="sys-grid">
+    <div class="sys-card"><div class="sys-name">HTH Session Tracker</div><div class="sys-links"><a class="sys-link gs" href="https://docs.google.com/spreadsheets/d/1d0CTPIn4stltEi_IwDEHYuevEjd5rT9-S_UBLG32kJw/edit?gid=1304169734#gid=1304169734" target="_blank"><i class="ti ti-table"></i> Open Tracker</a></div></div>
+    <div class="sys-card"><div class="sys-name">13th Month</div><div class="sys-links"><a class="sys-link gs" href="https://docs.google.com/spreadsheets/d/1Hzd_h4vNBMFgWOciuoffWIMboEia1uH4/edit?usp=sharing" target="_blank"><i class="ti ti-table"></i> Open Sheet</a></div></div>
+    <div class="sys-card"><div class="sys-name">WFH DTR</div><div class="sys-links"><a class="sys-link gs" href="https://docs.google.com/spreadsheets/d/1u1WfNc3s7BU3_n33MR4yqf_pB27WmW8pTPQybZedbpY/edit?usp=sharing" target="_blank"><i class="ti ti-table"></i> Open DTR</a></div></div>
+  </div>
+  <p class="sh">Feedback forms</p>
+  <div class="sys-grid">
+    <div class="sys-card"><div class="sys-name">GA Feedback Form</div><div class="sys-links"><span style="font-size:11px;color:var(--tb-muted);font-style:italic">Link pending</span></div></div>
+    <div class="sys-card"><div class="sys-name">HR Feedback Form</div><div class="sys-links"><span style="font-size:11px;color:var(--tb-muted);font-style:italic">Link pending</span></div></div>
+  </div>
+</div>
+
+<!-- HR OFFICER -->
+<div id="page-officer" class="page">
+  <p class="pg-title">HR Officer</p>
+  <p class="pg-sub">Lyka Chavez &nbsp;·&nbsp; Reports to: Jayson Ferrer (CEO) &nbsp;·&nbsp; Q2 2026</p>
+  <p class="jobline">Designs, builds, and quality-assures every HR system at TBSI — so the company can hire right, develop people, retain its best players, pay accurately, and handle discipline fairly without Jayson managing HR operations directly.</p>
+  <p class="sh">KRA 1 — Employee Journey System</p>
+  <div class="kpi-row"><span class="kpi-tag">Journey Map Endorsement</span><span class="kpi-tag">Dept Head Rollout — 100%</span><span class="kpi-tag">Escalation Turnaround — 100% within 24hrs</span><span class="kpi-tag">Deviation Report — 100% within 5BD</span><span class="kpi-tag">Coaching Spot-Check — ≥80%</span></div>
+  <p class="sh">KRA 2 — People Development System</p>
+  <div class="kpi-row"><span class="kpi-tag">Skills Gap Assessment</span><span class="kpi-tag">Q2 Learning Plan</span><span class="kpi-tag">AW Session Delivery — 100%</span><span class="kpi-tag">Post-Session Report — within 24hrs</span><span class="kpi-tag">Mgmt Facilitation — 100%</span><span class="kpi-tag">BOLD — 3 of 3</span></div>
+  <p class="sh">KRA 3 — Retention: Make the Future Visible</p>
+  <div class="kpi-row"><span class="kpi-tag">Career Path Coverage — 100%</span><span class="kpi-tag">Career Conversation Rate — 100%</span><span class="kpi-tag">Pulse Survey — 2 of 2</span><span class="kpi-tag">RCA Turnaround — within 1 week</span></div>
+  <p class="sh">KRA 4 — Payroll Automation & Oversight</p>
+  <div class="kpi-row"><span class="kpi-tag">Payroll Audit — by April</span><span class="kpi-tag">Automation — by June 30</span><span class="kpi-tag">Workflow Doc — 2 clean cycles</span><span class="kpi-tag">Spot-Check — 3 of 3</span></div>
+  <p class="sh">KRA 5 — ER Strategy, Code of Conduct & Compliance</p>
+  <div class="kpi-row"><span class="kpi-tag">Code of Conduct — by June 30</span><span class="kpi-tag">ER Templates — 3 of 3 by May 31</span><span class="kpi-tag">High-Stakes Review — 100%</span><span class="kpi-tag">Statutory Oversight — Zero undetected</span><span class="kpi-tag">Benefits Resolution — Zero >5BD</span></div>
+  <p class="one-num"><strong>The one number she owns:</strong> Escalation turnaround rate — the most visible test of whether Lyka enforces standards or absorbs non-compliance quietly.</p>
+</div>
+
+<!-- HR GENERALIST -->
+<div id="page-generalist" class="page">
+  <p class="pg-title">HR Generalist</p>
+  <p class="pg-sub">TBH &nbsp;·&nbsp; Reports to: Lyka Chavez &nbsp;·&nbsp; Q2 2026</p>
+  <p class="jobline" style="border-left-color:var(--tb-dark)">Executes the full recruitment cycle, processes accurate and on-time payroll, handles all ER cases with due process, files all government contributions on time, and administers employee benefits.</p>
+  <p class="sh">KRA 1 — Talent Acquisition & Compensation</p>
+  <div class="kpi-row"><span class="kpi-tag">Time-to-Endorse — ≤5BD</span><span class="kpi-tag">Assessment Completion — 100%</span><span class="kpi-tag">Salary Alignment — 100% within band</span><span class="kpi-tag">Contract Compliance — DOLE-reviewed</span></div>
+  <p class="sh">KRA 2 — Payroll Processing</p>
+  <div class="kpi-row"><span class="kpi-tag">On-Time Release — 100%</span><span class="kpi-tag">Payroll Error Rate — 0%</span><span class="kpi-tag">Statutory Deduction — 0 errors</span><span class="kpi-tag">Final Pay — within 30 days</span><span class="kpi-tag">Payroll SOP Docs — by May</span></div>
+  <p class="sh">KRA 3 — Employee Relations Execution</p>
+  <div class="kpi-row"><span class="kpi-tag">Due Process — 100%</span><span class="kpi-tag">Case Resolution — ≤30 days</span><span class="kpi-tag">High-Stakes Escalation — 100% before issuance</span></div>
+  <p class="sh">KRA 4 — Statutory Compliance & Benefits</p>
+  <div class="kpi-row"><span class="kpi-tag">Statutory Filing — 100% on time</span><span class="kpi-tag">Gov't Registration — within 30 days</span><span class="kpi-tag">Benefits Query — within 2BD</span><span class="kpi-tag">Clearance — within 5BD</span></div>
+  <p class="sh">KRA 5 — People Development Support</p>
+  <div class="kpi-row"><span class="kpi-tag">AW Facilitation — ≥1 session</span><span class="kpi-tag">Training Shortlist — ≥2 per gap</span><span class="kpi-tag">Exit Interview Rate — 100%</span></div>
+  <p class="one-num" style="border-left-color:var(--tb-dark)"><strong>The one number she owns:</strong> Payroll on-time release rate — a miss is visible to every employee on payday.</p>
+</div>
+
+<!-- HR ADMIN -->
+<div id="page-admin" class="page">
+  <p class="pg-title">HR Admin Assistant</p>
+  <p class="pg-sub">Jecel Pingol &nbsp;·&nbsp; Reports to: Lyka Chavez &nbsp;·&nbsp; Q2 2026</p>
+  <p class="jobline" style="border-left-color:var(--tb-gold)">Keeps every HR process running without logistical or records gaps — so Lyka and the Generalist can execute without chasing paperwork, missing confirmations, or finding incomplete files.</p>
+  <p class="sh">KRA 1 — Records Integrity</p>
+  <div class="kpi-row"><span class="kpi-tag">Filing Turnaround — within 3BD</span><span class="kpi-tag">201 File Completeness — 100% always</span><span class="kpi-tag">Tracker Currency — within 24hrs</span></div>
+  <p class="sh">KRA 2 — Recruitment & Onboarding Logistics</p>
+  <div class="kpi-row"><span class="kpi-tag">Job Posting — within 1BD of go-signal</span><span class="kpi-tag">Interview Scheduling — all 4 items confirmed</span><span class="kpi-tag">Pre-Employment Checklist — within 1BD</span><span class="kpi-tag">Day 1 Coordination — 1BD before</span></div>
+  <p class="sh">KRA 3 — Timekeeping Summary</p>
+  <div class="kpi-row"><span class="kpi-tag">On-Time Submission — 100% every cycle</span><span class="kpi-tag">Errors from this seat — Zero</span></div>
+  <p class="sh">KRA 4 — Session & Event Logistics</p>
+  <div class="kpi-row"><span class="kpi-tag">AW Session Readiness — 100%</span><span class="kpi-tag">Feedback Data — within 3hrs</span><span class="kpi-tag">BOLD Logistics — confirmed ≥5BD before</span></div>
+  <p class="one-num" style="border-left-color:var(--tb-gold)"><strong>The one number she owns:</strong> Timekeeping summary on-time submission — a miss cascades into payroll delay for everyone.</p>
+  <p class="sh">NOT scored on</p>
+  <ul class="fence-list">
+    <li>Whether candidates submit pre-employment requirements on time</li>
+    <li>Whether new hire equipment is actually ready (she confirms and escalates — provision is Dept/IT's responsibility)</li>
+    <li>Biometric system failures or manager-unreported attendance issues</li>
+    <li>Whether Abundance Wednesday sessions achieve high feedback scores</li>
+  </ul>
+</div>
+
+<!-- SOP 5 STAGES -->
+<div id="page-sop" class="page">
+  <p class="pg-title">Employee Journey SOPs</p>
+  <p class="pg-sub">Step-by-step HR actions for each stage of the TBSI Employee Journey Map.</p>
+  <div class="stage-pills">
+    <div class="stage-pill s1 active" onclick="stage(this,'s1')"><i class="ti ti-user-plus"></i> Stage 1: Attract & Recruit</div>
+    <div class="stage-pill s2" onclick="stage(this,'s2')"><i class="ti ti-door-enter"></i> Stage 2: Onboard</div>
+    <div class="stage-pill s3" onclick="stage(this,'s3')"><i class="ti ti-briefcase"></i> Stage 3: Active Employment</div>
+    <div class="stage-pill s4" onclick="stage(this,'s4')"><i class="ti ti-trending-up"></i> Stage 4: Grow & Develop</div>
+    <div class="stage-pill s5" onclick="stage(this,'s5')"><i class="ti ti-alert-triangle"></i> Stage 5: Issues & Compliance</div>
+  </div>
+
+  <div id="stage-s1" class="stage-content active">
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-map-pin"></i> Touchpoint: Vacancy identified with dept. head</div>
+      <div class="sop-sub">Triggered when a dept. head flags a headcount need. HR Officer evaluates before any posting.</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Conduct vacancy assessment</div><div class="sdesc">Meet with dept. head to discuss role purpose, team fit, and whether the gap can be filled internally before going external.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Get vacancy approval</div><div class="sdesc">Document the need. HR Officer approval required. New headcount needs COO/CEO sign-off. No posting without approval on file.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-speakerphone"></i> HR Action: Post job ad on Jobstreet, LinkedIn, Indeed</div>
+      <div class="sop-sub">Owner: HR Admin. Timeline: within 1BD of HR Officer go-signal.</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Create job description</div><div class="sdesc">Responsibilities, qualifications, salary range, reporting structure. Based on approved JD template.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Post on all platforms within 1BD</div><div class="sdesc">Jobstreet, LinkedIn, Indeed, and internal Telegram channel. Log posting date in HR Dashboard.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-filter"></i> HR Action: Screen resumes, phone screen, schedule interviews</div>
+      <div class="sop-sub">Owner: HR Generalist (screening) + HR Admin (scheduling).</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Screen resumes against minimum criteria</div><div class="sdesc">Use scoring sheet to evaluate objectively. Qualified shortlist endorsed to hiring manager within 5BD of posting.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Phone screen shortlisted candidates</div><div class="sdesc">Gauge interest, confirm availability, clarify qualifications before formal interview.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">Schedule interviews</div><div class="sdesc">HR Admin coordinates. All 4 items confirmed before interview date: candidate, interviewer, time, venue/link.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-clipboard-list"></i> HR Action: Structured interviews, debrief, background check</div>
+      <div class="sop-sub">Owner: HR Generalist (HR interview) + Dept. Head (technical interview).</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Conduct structured HR interview with written assessment</div><div class="sdesc">Use standardized questions. Behavioral and situational. Written HR assessment on file for 100% of endorsed candidates.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Dept. head technical interview + debrief</div><div class="sdesc">HR coordinates logistics, documents outcome. HR and dept. head debrief to reach consensus on selection.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">Background check</div><div class="sdesc">Verify previous employment, education, applicable clearances. Document findings in candidate file.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-file-check"></i> Output: Offer letter issued & accepted</div>
+      <div class="sop-sub">Owner: HR Officer signs off. Use Job Offer Generator and Contract Generator.</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Prepare offer letter</div><div class="sdesc">Use the <a href="https://joboffergenerator.netlify.app/" target="_blank">Job Offer Generator</a>. Salary must be within the approved band. Exceptions need Lyka's prior written approval.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Issue, confirm acceptance, generate contract</div><div class="sdesc">Use <a href="https://topbliss-contract-v2.netlify.app/" target="_blank">Contract Generator</a>. DOLE-reviewed before signing. Update HR Dashboard.</div></div></div>
+      <div class="owner-row"><span class="owner-label">Owners:</span><span class="badge br">HR Officer</span><span class="badge ba">Dept. Head</span><span class="badge bd">Ops Manager</span></div>
+    </div>
+  </div>
+
+  <div id="stage-s2" class="stage-content">
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-map-pin"></i> Touchpoint: Day 1 orientation — culture & core values training</div>
+      <div class="sop-sub">Every new hire. Non-negotiable. HR Officer or HR Generalist facilitates.</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Culture training + key takeaway sharing</div><div class="sdesc">Facilitate culture orientation. New hire shares key takeaways at the end.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Sharing of personal vision board</div><div class="sdesc">New hire presents their vision board for cultural alignment.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">Video trainings — remind to take notes (test after each)</div><div class="sdesc">
+        • <a href="https://drive.google.com/file/d/1aIEwMDLOucic2dTjq8b-lCV3yK9RvWfK/view" target="_blank">ABC to Success</a> — short sharing of takeaways after<br>
+        • <a href="https://drive.google.com/file/d/1wQaNHYniqHcArdRTylKgk8itNU1DbORf/view?usp=sharing" target="_blank">Mindset, Mindshit, Mindshift</a><br>
+        • <a href="https://drive.google.com/file/d/1vC82JF4BPuel_owPmfx-yWq5GquqKzU1/view?usp=sharing" target="_blank">Money Mindset</a><br>
+        • Core Values (CHARGE) — discuss and explain each value
+      </div></div></div>
+      <div class="step"><div class="snum">4</div><div><div class="stitle">Quick sharing of overall orientation experience</div><div class="sdesc">New hire shares how they feel about the orientation in a few sentences. Last activity of Day 1.</div></div></div>
+      <div class="step"><div class="snum">5</div><div><div class="stitle">Join TBSI Facebook Group</div><div class="sdesc">Add new hire to the <a href="https://www.facebook.com/groups/238303087467523" target="_blank">Top Bliss Facebook Group</a> as final step.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-file-invoice"></i> HR Action: Collect all gov't documents (SSS, TIN, PhilHealth, Pag-IBIG)</div>
+      <div class="sop-sub">Owner: HR Admin. Filed within 3BD of Day 1.</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Dispatch pre-employment checklist within 1BD of offer acceptance</div><div class="sdesc">Follow up for missing documents. Do not wait for Day 1 to start this.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Collect and file on Day 1</div><div class="sdesc">Collect: SSS, TIN, PhilHealth, Pag-IBIG IDs; signed contract; offer letter; educational certs; GCash/bank details. File in 201 folder. Flag anything missing to Lyka immediately.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">Register with government agencies</div><div class="sdesc">HR Generalist registers the new hire with SSS, PhilHealth, Pag-IBIG, and BIR within 30 days of hire date.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-users-group"></i> HR Action: Buddy/mentor pairing, team introductions</div>
+      <div class="sop-sub">Owner: HR Generalist coordinates. Dept. head assigns buddy.</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Assign a buddy from the same or nearby team</div><div class="sdesc">Buddy provides day-to-day guidance during transition. HR documents the pairing.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Facilitate team introductions</div><div class="sdesc">Send team announcement on Telegram before Day 1. Arrange meet-and-greet within the first week.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-clock"></i> HR Action: 30/60/90-day check-ins</div>
+      <div class="sop-sub">Owner: HR Generalist conducts. Results filed in HR Dashboard.</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">7-day informal check-in</div><div class="sdesc">HR Generalist asks how they're settling in. Surface early concerns. Log and file.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">30-day evaluation</div><div class="sdesc">Direct manager rates using the 30-day evaluation form. HR processes and files. Log in HR Dashboard.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">Regularization decision</div><div class="sdesc">HR Officer recommends to COO/CEO. Communicate in writing within 5 days of evaluation. Use <a href="https://topbliss-contract-v2.netlify.app/" target="_blank">Contract Generator</a> if regularized.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-check"></i> Output: Completed onboarding checklist + file created</div>
+      <div class="owner-row"><span class="owner-label">Owners:</span><span class="badge br">HR Officer</span><span class="badge ba">Dept. Head</span><span class="badge bd">Mentor</span></div>
+    </div>
+  </div>
+
+  <div id="stage-s3" class="stage-content">
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-map-pin"></i> Touchpoint: Daily biometrics log-in</div>
+      <div class="sop-sub">Owner: HR Admin monitors daily.</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Monitor daily attendance via biometrics</div><div class="sdesc">Employees punch in and out. Lunch break is 1hr 15min. HR Admin flags missed punches, tardiness, or early departures same day.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Investigate and document discrepancies</div><div class="sdesc">Missing punches require employee explanation to HR. Log in discrepancy tracker. After 3 instances in a month, issue written warning.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">WFH attendance — use WFH DTR</div><div class="sdesc">Remote employees log via the <a href="https://docs.google.com/spreadsheets/d/1u1WfNc3s7BU3_n33MR4yqf_pB27WmW8pTPQybZedbpY/edit?usp=sharing" target="_blank">WFH DTR Sheet</a>. WAP must be submitted before working outside the office.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-cash"></i> HR Action: Semi-monthly payroll processing + payslip distribution</div>
+      <div class="sop-sub">Owner: HR Generalist processes. HR Admin submits timekeeping. Finance cross-checks.</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">HR Admin submits timekeeping summary on cutoff</div><div class="sdesc">Complete, accurate, on time. Late submission is a KPI failure. Zero errors from this seat.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">HR Generalist encodes into payroll template</div><div class="sdesc">Transfer verified data into payroll Excel template. Calculate SSS, PhilHealth, Pag-IBIG, and withholding tax deductions per employee.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">Internal review + Finance cross-check before release</div><div class="sdesc">HR reviews summary for accuracy. Submit to Finance for final approval. No release without Finance confirmation.</div></div></div>
+      <div class="step"><div class="snum">4</div><div><div class="stitle">Upload to BDO Payroll Converter</div><div class="sdesc">BDO Business Online Banking → Cash Management → Disbursement → Payroll. Maker uploads, Verifier/Authorizer approves. Confirm status: "Completely Processed."</div></div></div>
+      <div class="step"><div class="snum">5</div><div><div class="stitle">Distribute payslips confidentially</div><div class="sdesc">Must include: gross salary, all deductions (SSS/PhilHealth/Pag-IBIG/tax), OT pay if applicable, net pay.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-building-bank"></i> HR Action: Gov't contribution remittances (SSS, PhilHealth, Pag-IBIG)</div>
+      <div class="sop-sub">Owner: HR Generalist files. Finance (Mam Elaine) approves. Monthly — zero late filings.</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Log in to EGOV portal with company credentials</div><div class="sdesc">Select contribution type: SSS, Pag-IBIG, or PhilHealth.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Upload data and verify amounts</div><div class="sdesc">Prepare employee contribution file. Review total amount and count. Confirm both employee and employer shares are correct.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">Submit, get approval, save receipt</div><div class="sdesc">Payment approval by Mam Elaine. Download confirmation receipt. Upload to HR/Admin → Government Contributions on GDrive.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-chart-bar"></i> HR Action: Monthly performance reviews</div>
+      <div class="sop-sub">Monthly for probationary. Quarterly for regular employees. Owner: Direct manager evaluates, HR Officer enforces.</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Communicate review schedule and enforce deadlines</div><div class="sdesc">Supervisors submit evaluations at least 2 weeks before review period ends. HR Officer sends reminders.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Ensure 100% of evals contain a documented coaching action</div><div class="sdesc">HR Officer spot-checks ≥80% for quality (specific, actionable). Results reported to Jayson monthly.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">Escalate non-compliant managers to Jayson within 24hrs</div><div class="sdesc">2 consecutive missed submissions = immediate escalation. No exceptions.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-notebook"></i> HR Action: Leave management, WAP tracking, WAS & MANCOM reports</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Process leave requests</div><div class="sdesc">Supervisor approves first. HR reflects approved leaves in timekeeping records.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Track and enforce WAP submissions</div><div class="sdesc">WFH or fieldwork requires a WAP in advance. Failure: verbal warning → written warning → disciplinary action.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">Submit WAS (Weekly Achievement Summary)</div><div class="sdesc">HR Officer submits weekly: attendance data, recruitment metrics, ER summary, upcoming activities. Due 2–3 days before Thursday WAS schedule.</div></div></div>
+      <div class="step"><div class="snum">4</div><div><div class="stitle">Prepare MANCOM monthly report</div><div class="sdesc">Headcount and turnover, performance summary, compliance updates, strategic initiative progress, employee relations and welfare summary.</div></div></div>
+      <div class="owner-row"><span class="owner-label">Owners:</span><span class="badge br">HR Officer</span><span class="badge bd">Finance</span><span class="badge ba">Supervisor</span></div>
+    </div>
+  </div>
+
+  <div id="stage-s4" class="stage-content">
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-map-pin"></i> Touchpoint: Annual skills gap analysis with dept. heads</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Conduct skills gap analysis</div><div class="sdesc">HR Officer leads. Review JDs, identify required skills per role, evaluate performance data. Document technical and soft skill gaps per department.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Build Q2 learning plan from findings</div><div class="sdesc">Must reference at least 3 specific gaps. Present to Jayson for approval. Log in HR Dashboard.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-calendar-event"></i> HR Action: Training calendar + mandatory compliance training</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Build training calendar with dept. heads</div><div class="sdesc">Include mandatory trainings (safety, compliance, diversity), skills-based trainings, and soft skills sessions aligned to gap findings.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Source ≥2 external trainings per quarter</div><div class="sdesc">HR Generalist submits shortlist: provider name, cost, program description, gap reference. Each training tied to a diagnosed gap.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">Track completion and issue training bonds</div><div class="sdesc">Use <a href="https://trainingbondv2.netlify.app/" target="_blank">Training Bond Generator</a> for trainings with cost. Track completion in HR Dashboard.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-users"></i> HR Action: Mentorship & coaching program</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Pair mentors with junior or transitioning employees</div><div class="sdesc">Document pairing. Set 90-day review. Mentor guides skill development and cultural alignment.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Leadership coaching for high-potential employees</div><div class="sdesc">Focus on communication, decision-making, delegation. Track on <a href="https://aplayerdashboard.netlify.app/" target="_blank">A Player Dashboard</a>.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-map-2"></i> HR Action: Career pathways defined per role</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Build career path per role — 3 levels per position</div><div class="sdesc">Define required competencies, training, and milestones for each level. Present to Jayson. 100% of roles covered by end of Q2.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Brief all dept. heads on career conversations</div><div class="sdesc">Every regular employee has at least 1 documented career conversation on file by end of Q2.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-route"></i> HR Action: Succession planning for key roles</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Identify high-potential employees for key positions</div><div class="sdesc">Assign to critical projects, cross-functional training, leadership workshops. Track on <a href="https://aplayerdashboard.netlify.app/" target="_blank">A Player Dashboard</a>.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-award"></i> HR Action: High performer rewards (bonuses, recognition in GA)</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Identify high performers (Rating 4–5)</div><div class="sdesc">Flag for merit increment or promotion track. Recognize publicly at General Assembly — first Wednesday of each month.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Process merit increments or bonuses</div><div class="sdesc">HR Officer recommends to CEO. Finance processes. HR updates compensation records.</div></div></div>
+      <div class="owner-row"><span class="owner-label">Owners:</span><span class="badge br">HR Officer</span><span class="badge ba">Dept. Heads</span><span class="badge bd">CEO</span></div>
+    </div>
+  </div>
+
+  <div id="stage-s5" class="stage-content">
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-map-pin"></i> Touchpoint: Attendance or conduct violation flagged</div>
+      <div class="sop-sub">Triggered by HR Admin (attendance) or supervisor (conduct). All flags go to HR for action.</div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-alert-circle"></i> HR Action: Progressive discipline — verbal → written → final warning</div>
+      <div class="sop-sub">Use the <a href="https://disciplinary-dashboard-topbliss.netlify.app/" target="_blank">Disciplinary Form Creator</a> for all written documents. Log all cases in the <a href="https://docs.google.com/spreadsheets/d/1TUBlOhxBBhYZKahALC2XW0oRb1n3DT5VxX6aKWuhNFo/edit?gid=461121093#gid=461121093" target="_blank">Disciplinary Records Sheet</a>.</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Incident Report (IR)</div><div class="sdesc">Immediate supervisor or witness files IR within 24 hours. HR Admin logs immediately.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Verbal warning (minor, first instance)</div><div class="sdesc">HR Officer or Generalist delivers. Document the conversation with date and nature of infraction.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">1st written warning (repeated or moderate)</div><div class="sdesc">HR Officer issues via Disciplinary Form Creator. Signed by employee and HR. Filed in 201 folder.</div></div></div>
+      <div class="step"><div class="snum">4</div><div><div class="stitle">2nd written warning (if behavior continues)</div><div class="sdesc">Must clearly state that further violations may result in suspension or termination.</div></div></div>
+      <div class="step"><div class="snum">5</div><div><div class="stitle">Final written warning before suspension</div><div class="sdesc">States clearly that the next violation leads to stronger action. Document and file.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-file-alert"></i> HR Action: PIP created with supervisor — 30/60/90-day milestones</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Create PIP within 5 days of evaluation</div><div class="sdesc">Document: specific areas for improvement, actionable steps, timeline (30/60/90 days), and scheduled check-ins. Signed by employee and supervisor.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Monitor and document progress</div><div class="sdesc">HR oversees PIP. Log check-ins in HR Dashboard. Ensure employee has adequate support.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">Escalate if PIP fails</div><div class="sdesc">HR Officer escalates to COO/CEO with full documentation for suspension or termination decision.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-gavel"></i> HR Action: NTE process — IR → NTE → response → hearing → NOR</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Issue NTE within 3–5 days of incident</div><div class="sdesc">HR Officer drafts using <a href="https://disciplinary-dashboard-topbliss.netlify.app/" target="_blank">Disciplinary Form Creator</a>. Employee given at least 5 calendar days to respond in writing.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Review response; hold hearing for serious offenses</div><div class="sdesc">Employee may bring a companion. HR Officer evaluates findings neutrally.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">ESCALATE before issuing any high-stakes decision</div><div class="sdesc">Regularization, suspension, or termination MUST reach Lyka before issuance. Issuing without escalation = KPI failure for Generalist.</div></div></div>
+      <div class="step"><div class="snum">4</div><div><div class="stitle">Issue NOR within 30 calendar days of NTE</div><div class="sdesc">HR Officer issues Notice of Resolution — decision, penalty, basis. File all documents in Disciplinary Records Sheet.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-handshake"></i> HR Action: Grievance handling — acknowledge in 2BD, resolve in 10–15BD</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Receive and acknowledge within 2 business days</div><div class="sdesc">Log with date and nature. Give employee a timeline for resolution.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Begin investigation within 5 business days</div><div class="sdesc">Neutral HR personnel assigned. Interview complainant, witnesses, relevant parties. Review documents. Maintain confidentiality.</div></div></div>
+      <div class="step"><div class="snum">3</div><div><div class="stitle">Resolve and document within 10–15 business days</div><div class="sdesc">Present findings and resolution to employee. File outcome in confidential record. Follow-up meeting within 30 days of resolution.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-messages"></i> HR Action: Conflict mediation by HR Officer</div>
+      <div class="step"><div class="snum">1</div><div><div class="stitle">Facilitate mediation — both parties present perspectives</div><div class="sdesc">HR Officer mediates neutrally. No interruptions. Focus on mutual resolution and improved communication.</div></div></div>
+      <div class="step"><div class="snum">2</div><div><div class="stitle">Document conflict resolution outcomes</div><div class="sdesc">Conflict details, steps taken, agreed actions. File in confidential employee records.</div></div></div>
+    </div>
+    <div class="sop-section">
+      <div class="sop-head"><i class="ti ti-file-check"></i> Output: Disciplinary Action Form + employee acknowledgment</div>
+      <div class="owner-row"><span class="owner-label">Owners:</span><span class="badge br">HR Officer</span><span class="badge ba">Dept. Head</span><span class="badge bd">CEO</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ESCALATION -->
+<div id="page-escalation" class="page">
+  <p class="pg-title">Escalation guide</p>
+  <p class="pg-sub">Who handles what — and when it moves up the chain.</p>
+  <div class="tw"><table class="pb"><thead><tr><th>Situation</th><th>First handler</th><th>Escalates to</th><th>Timeline</th></tr></thead><tbody>
+    <tr><td>Attendance query, document request</td><td><span class="badge bd">HR Admin</span></td><td>HR Generalist if unresolved</td><td>Same day</td></tr>
+    <tr><td>Employee concern, conflict</td><td><span class="badge bb">HR Generalist</span></td><td>HR Officer if policy or pattern</td><td>Acknowledge within 24hrs</td></tr>
+    <tr><td>Grievance</td><td><span class="badge bb">HR Generalist</span></td><td>HR Officer for complex cases</td><td>Acknowledge 2BD, resolve 10–15BD</td></tr>
+    <tr><td>Disciplinary — minor offense</td><td><span class="badge bb">HR Generalist</span></td><td>HR Officer signs off NTE/NOR</td><td>NTE within 3–5 days of incident</td></tr>
+    <tr><td>Regularization, suspension, termination</td><td><span class="badge br">HR Officer</span></td><td>COO / CEO for final approval</td><td>Before issuance — no exceptions</td></tr>
+    <tr><td>Dept. head non-compliance (2 consecutive misses)</td><td><span class="badge br">HR Officer</span></td><td>Jayson within 24hrs</td><td>Hard rule — documented in writing</td></tr>
+    <tr><td>Policy exception, headcount change</td><td><span class="badge br">HR Officer</span></td><td>COO / CEO</td><td>No action until approval received</td></tr>
+    <tr><td>Regrettable exit</td><td><span class="badge br">HR Officer</span></td><td>Jayson — RCA within 1 week</td><td>Every regrettable exit gets an RCA</td></tr>
+    <tr><td>Late / missed government filing</td><td><span class="badge bb">Generalist flags</span></td><td>HR Officer — same day</td><td>Never absorb silently</td></tr>
+  </tbody></table></div>
+  <p class="sh">Critical seams</p>
+  <div class="card-grid">
+    <div class="card"><i class="ti ti-arrow-right"></i><div class="card-t">Timekeeping → Payroll</div><div class="card-d">HR Admin submits → Generalist processes. Late summary is the Generalist's KPI problem. Handoff SOP must be documented.</div></div>
+    <div class="card"><i class="ti ti-arrow-right"></i><div class="card-t">ER Execution → Lyka's review</div><div class="card-d">High-stakes cases reach Lyka BEFORE issuance. Generalist owns escalation timing. Lyka owns the decision.</div></div>
+    <div class="card"><i class="ti ti-arrow-right"></i><div class="card-t">Lyka → Jayson</div><div class="card-d">Weekly Monday reports. Every KRA metric visible before Wednesday. Surface slipping KPIs with a fix, not just a problem.</div></div>
+  </div>
+</div>
+
+<!-- DOCS -->
+<div id="page-docs" class="page">
+  <p class="pg-title">Document templates</p>
+  <p class="pg-sub">Use the generators first. AI drafts are starting points only.</p>
+  <p class="sh">Use the generators</p>
+  <div class="sys-grid">
+    <div class="sys-card"><div class="sys-name">Job Offer</div><div class="sys-links"><a class="sys-link" href="https://joboffergenerator.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Generator</a></div></div>
+    <div class="sys-card"><div class="sys-name">Contract</div><div class="sys-links"><a class="sys-link" href="https://topbliss-contract-v2.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Generator</a></div></div>
+    <div class="sys-card"><div class="sys-name">NDA</div><div class="sys-links"><a class="sys-link" href="https://ndageneratortopbliss.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Generator</a></div></div>
+    <div class="sys-card"><div class="sys-name">Training Bond</div><div class="sys-links"><a class="sys-link" href="https://trainingbondv2.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Generator</a></div></div>
+    <div class="sys-card"><div class="sys-name">Disciplinary (IR/NTE/NOR)</div><div class="sys-links"><a class="sys-link" href="https://disciplinary-dashboard-topbliss.netlify.app/" target="_blank"><i class="ti ti-external-link"></i> Open Creator</a></div></div>
+  </div>
+</div>
+
+<!-- PRIORITIES -->
+<div id="page-priorities" class="page">
+  <p class="pg-title">Q2 2026 priorities</p>
+  <p class="pg-sub">What each HR role is moving on this quarter — by timeline.</p>
+  <p class="sh">HR Officer — Lyka Chavez</p>
+  <div class="priority-col">
+    <div class="pbox"><div class="pbox-head">Next 7 days</div><ul><li>Submit payroll process audit to Jayson</li><li>Complete ER templates (NTE, hearing notice, NOR)</li><li>Confirm AW facilitator schedule through Q2</li></ul></div>
+    <div class="pbox"><div class="pbox-head">Next 30 days</div><ul><li>Present skills gap assessment to Jayson</li><li>Build Q2 learning plan and present</li><li>Document timekeeping-to-payroll workflow</li><li>Launch first monthly pulse survey</li></ul></div>
+    <div class="pbox"><div class="pbox-head">Next 60–90 days</div><ul><li>Career path framework — 100% of roles</li><li>Brief all dept. heads on career conversations</li><li>Implement 1 payroll automation by June 30</li><li>Finalize Code of Conduct — Jayson approval</li><li>Execute 3 of 3 BOLD experiences</li></ul></div>
+  </div>
+  <p class="sh">HR Generalist — TBH</p>
+  <div class="priority-col">
+    <div class="pbox"><div class="pbox-head">Next 7 days</div><ul><li>Document current payroll steps in full</li><li>Confirm timekeeping handoff workflow</li></ul></div>
+    <div class="pbox"><div class="pbox-head">Next 30 days</div><ul><li>Salary benchmarking inputs (3 per role)</li><li>Review career path for DOLE compliance</li><li>Submit input to skills gap assessment</li></ul></div>
+    <div class="pbox"><div class="pbox-head">Next 60–90 days</div><ul><li>Facilitate ≥1 AW session</li><li>100% statutory filings — Apr, May, Jun</li><li>Complete ≥2 external training shortlists</li></ul></div>
+  </div>
+  <p class="sh">HR Admin — Jecel Pingol</p>
+  <div class="priority-col">
+    <div class="pbox"><div class="pbox-head">Next 7 days</div><ul><li>Audit all 201 files — flag missing docs</li></ul></div>
+    <div class="pbox"><div class="pbox-head">Next 30 days</div><ul><li>Document timekeeping-to-payroll handoff</li><li>Set up ER, career convo, statutory trackers</li></ul></div>
+    <div class="pbox"><div class="pbox-head">Next 60–90 days</div><ul><li>Clean 100% of 201 files before Q3</li><li>Run 3+ AW logistics cycles with feedback</li></ul></div>
+  </div>
+</div>
+
+</div>
+</div>
+<script>
+function nav(el,page){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('page-'+page).classList.add('active');
+}
+function stage(el,s){
+  document.querySelectorAll('.stage-pill').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.stage-content').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('stage-'+s).classList.add('active');
+}
+</script>
+</body>
+</html>
